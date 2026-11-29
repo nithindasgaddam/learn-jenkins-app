@@ -5,8 +5,9 @@ pipeline {
         stage('Build') {
             
             agent {
-                docker{image 'node:26.13.1'
-                reUseNode true}
+                docker{
+                image 'node:26.13.1'
+                reuseNode true}
             }
             steps {
                 sh '''
