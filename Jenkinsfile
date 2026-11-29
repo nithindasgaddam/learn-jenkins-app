@@ -1,14 +1,12 @@
 pipeline {
-    agent any
-
-    stages {
-        stage('Build') {
-            
-            agent {
+    agent {
                 docker{
                 image 'node:26.13.1'
                 reuseNode true}
             }
+
+    stages {
+        stage('Build') {
             steps {
                 sh '''
                     ls -la
